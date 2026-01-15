@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: data-api-stable
+  namespace: rahul-sql
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: data-api
+  template:
+    metadata:
+      labels:
+        app: data-api
+    spec:
+      containers:
+      - name: data-api
+        image: nginx:alpine
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: data-api-stable
+  namespace: rahul-sql
+spec:
+  selector:
+    app: data-api
+  ports:
+  - port: 80
+    targetPort: 80
